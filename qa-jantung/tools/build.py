@@ -87,7 +87,7 @@ s,en=S['s4']; bs=t('kegemukan','s4'); be=t('bila','s4')-.3 if SHORT else t('kita
 pill('p4','<i>4</i>Kegemukan',s,bs); snd('click',s,.5)
 broll('b-gm','gemuk',bs,be+.35)
 o=t('di','s4'); oe=t('lemak','s4',1) if SHORT else t('yang','s4',3); pill('p4b','<i>4</i>Kegemukan',be+.35,o)
-broll('b-or','organ',o,oe,1.3,1.5,pos='50% 40%')
+broll('b-or','organ',o,oe,1.0,1.14)
 oe2=t('menyebabkan','s4'); broll('b-ht','jantung',oe,oe2,1.0,1.14)
 pill('p4c','<i>4</i>Kegemukan',oe2,en)
 
@@ -104,7 +104,7 @@ if not SHORT:
   clip('fm',f,fe,'pillrow','<div class="formula" id="fm-c"><b>BMI</b> = berat (kg) ÷ tinggi² (m)</div>',30); pop('#fm-c',f,'y:-30,opacity:0','y:0,opacity:1'); out('#fm-c',fe); snd('ting',f,.34)
 
 # ---------- AKHIR ----------
-s,en=S['akhir']; bs=t('kerosakan','akhir')-.1; st=t('jantung' if SHORT else 'berhenti','akhir'); ke=en if SHORT else t('jadi','akhir')
+s,en=S['akhir']; bs=t('kerosakan','akhir')-.1; st=t('jantung' if SHORT else 'berhenti','akhir'); ke=en if SHORT else t('innalillahi','akhir')
 FL='M0 90 H70 l18 -26 l18 26 h34 l14 16 l22 -96 l26 138 l18 -58 h40 l22 -30 l22 30 H1080'
 setscene('fin',bs,ke,f'<img class="heart" id="fin-h" src="assets/img/heart.png"><img class="heart grey" id="fin-g" src="assets/img/heart.png"><svg class="ecg" viewBox="0 0 1080 180"><path id="fin-e" d="{FL}"/></svg>')
 for q in range(1 if SHORT else 4): J(f'tl.to("#fin-h",{{scale:1.08,duration:.14,yoyo:true,repeat:1,ease:"sine.inOut"}},{bs+.3+q*.62:.3f});')
