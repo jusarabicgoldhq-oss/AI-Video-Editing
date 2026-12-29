@@ -130,7 +130,7 @@ groups.append(cur)
 for i,g in enumerate(groups):
     s=g[0]['s']; nx=groups[i+1][0]['s'] if i+1<len(groups) else END; en=min(nx,g[-1]['e']+.45)
     if g[0]['sc']=='hook': pass
-    clip(f'c{i}',s,en,'cap',' '.join(f'<span id="c{i}w{j}">{html.escape(w["w"])}</span>' for j,w in enumerate(g)),40)
+    clip(f'c{i}',s,en,'cap',' '.join(f'<span id="c{i}w{j}">{html.escape(w["w"])}</span>' for j,w in enumerate(g)),40,'top:1232px' if g[0]['sc']=='outro' else '')
     for j,w in enumerate(g):
         J(f'tl.set("#c{i}w{j}",{{color:"#FFE01B"}},{w["s"]:.3f});')
         if j+1<len(g): J(f'tl.set("#c{i}w{j}",{{color:"#FFFFFF"}},{g[j+1]["s"]:.3f});')

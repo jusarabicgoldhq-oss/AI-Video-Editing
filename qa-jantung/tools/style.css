@@ -12,24 +12,24 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#1a0508}
 .shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 48%,rgba(0,0,0,.38) 62%,transparent 78%)}
 .setbg{background:url(assets/img/set.jpg) center/cover}
 .dim{position:absolute;inset:0;background:radial-gradient(circle at 50% 38%,rgba(40,3,8,.35),rgba(24,2,5,.82))}
-.cap{left:60px;right:60px;top:1150px;text-align:center;font-size:58px;line-height:1.25;text-shadow:0 3px 12px rgba(0,0,0,.95),0 0 5px rgba(0,0,0,.9),0 0 26px rgba(0,0,0,.55)}
+.cap{left:60px;right:60px;top:1205px;text-align:center;font-size:58px;line-height:1.25;text-shadow:0 3px 12px rgba(0,0,0,.95),0 0 5px rgba(0,0,0,.9),0 0 26px rgba(0,0,0,.55)}
 .pillrow{left:40px;right:40px;top:290px;text-align:center}
 .pill{display:inline-flex;align-items:center;gap:18px;background:#fff;color:#0c3527;border-radius:60px;padding:16px 38px;font-size:42px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 .pill i{font-style:normal;background:#f5c518;border-radius:50%;width:58px;height:58px;line-height:58px;margin-left:-20px;text-align:center}
 .hook{inset:0}
 .hshade{position:absolute;left:0;right:0;top:0;height:760px;background:linear-gradient(180deg,rgba(20,1,4,.85),rgba(20,1,4,.55) 60%,transparent)}
-.htxt{position:absolute;left:30px;right:30px;top:120px;text-align:center;font-weight:800;line-height:1.06;text-shadow:0 6px 20px rgba(0,0,0,.6)}
-.h1{font-size:92px}.h2{font-size:122px;color:#FFD91A}
+.htxt{position:absolute;left:30px;right:30px;top:165px;text-align:center;font-weight:800;line-height:1.06;text-shadow:0 6px 20px rgba(0,0,0,.6)}
+.h1{font-size:90px}.h2{font-size:108px;color:#FFD91A}
 .bubble{left:44px;top:1370px;width:290px;height:290px;border-radius:50%;overflow:hidden;border:8px solid #d9a93a;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 .bubble img{width:100%;height:100%;object-fit:cover}
-.lower{left:50px;top:1420px}
+.lower{left:70px;top:1310px}
 .lt{background:#0c3527;border:4px solid #d9a93a;border-radius:24px;padding:20px 36px;box-shadow:0 10px 28px rgba(0,0,0,.45)}
 .lt b{display:block;font-weight:800;font-size:50px;color:#FFD91A;line-height:1.15}.lt span{font-size:32px}
-.ico.left{left:60px;top:470px}
+.ico.left{left:44px;top:470px}
 .circ{width:170px;height:170px;border-radius:50%;background:#f5c518;border:8px solid #fff;color:#0c3527;font-weight:800;font-size:112px;line-height:154px;text-align:center;box-shadow:0 10px 28px rgba(0,0,0,.4)}
-.side{left:716px;top:560px;width:330px}
+.side{left:738px;top:560px;width:312px}
 .bp{border-radius:26px;border:5px solid #d9a93a;padding:20px 8px;text-align:center;background:#0c3527;box-shadow:0 12px 30px rgba(0,0,0,.45)}
-.bp small{display:block;font-size:36px}.bp strong{display:block;font-weight:800;font-size:76px;line-height:1.1;color:#FFD91A}
+.bp small{display:block;font-size:36px}.bp strong{display:block;font-weight:800;font-size:70px;line-height:1.1;color:#FFD91A}
 .bp.mid{background:#7a4b00}.bp.bad{background:#b3161b;border-color:#fff}.bp.bad strong{color:#fff}
 .card{background:#fff;border:6px solid #d9a93a;border-radius:34px;padding:16px;text-align:center;color:#0c3527;font-weight:700;box-shadow:0 14px 34px rgba(0,0,0,.45)}
 .card img{width:100%;height:262px;object-fit:cover;border-radius:20px;display:block}.card span{display:block;font-size:40px;padding-top:6px}
