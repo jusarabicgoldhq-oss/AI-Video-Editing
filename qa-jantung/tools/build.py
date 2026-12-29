@@ -27,15 +27,11 @@ def setscene(id,s,en,inner):
     clip(id,s,en,'full setbg',f'<div class="dim"></div>{inner}',12)
     J(f'tl.fromTo("#{id}",{{opacity:0}},{{opacity:1,duration:.15,ease:"none"}},{s:.3f});'); snd('whoosh',s-.12,.22)
 
-# ---------- HOOK (first 3 s) ----------
-h=S['hook'][1]
-clip('hook',0,h,'hook','<div class="hshade"></div><div class="htxt"><div class="h1" id="h1">SERANGAN JANTUNG</div><div class="h2" id="h2">BUKAN SEBAB</div><div class="h2" id="h3">LEMAK JE!</div></div>',30)
-J('tl.fromTo("#h1",{y:0,scale:1.12},{y:0,scale:1,duration:.35,ease:"power3.out"},0);')
-J('tl.fromTo("#h2",{scale:1.5,opacity:0},{scale:1,opacity:1,duration:.28,ease:"power4.out"},.45);')
-J('tl.fromTo("#h3",{scale:1.7,opacity:0},{scale:1,opacity:1,duration:.28,ease:"power4.out"},1.2);')
-clip('hb',.15,h,'bubble','<img src="assets/img/jantung.jpg" id="hb-i">',31); pop('#hb',.15)
-for k in range(4): J(f'tl.to("#hb-i",{{scale:1.12,duration:.16,yoyo:true,repeat:1,ease:"sine.inOut"}},{.6+k*.55:.2f});')
-snd('metallic_riser',0,.5); snd('boom',1.2,.32); snd('met_rising',h-1.05,.45)
+# ---------- HOOK (thinking man -> blur -> question, read by the AI voice) ----------
+h=S['hook'][1]; k1=t('tak','hook'); k2=t('tapi','hook'); k3=t('serangan','hook')
+clip('hook',k1,h,'hook','<div class="htxt"><div class="h1" id="h1">TAK MAKAN<br>BERLEMAK,</div><div class="hs" id="h2">tapi kenapa masih boleh kena</div><div class="h2" id="h3">SERANGAN<br>JANTUNG?</div></div>',30)
+for i,k in (('h1',k1),('h2',k2),('h3',k3)): J(f'tl.fromTo("#{i}",{{scale:1.35,opacity:0}},{{scale:1,opacity:1,duration:.28,ease:"power4.out"}},{k:.3f});')
+snd('whoosh',.38,.4); snd('metallic_riser',k3-1.7,.4); snd('boom',k3,.38); snd('ting',h-.75,.3)
 
 # ---------- SALAM ----------
 s,en=(S['soalan'][0]+.15,t('berkolesterol','soalan')) if SHORT else (t('uncle','salam')-.1,S['salam'][1])
@@ -126,7 +122,7 @@ for i,c in enumerate(E['cuts']):
 
 # ---------- CAPTIONS ----------
 groups=[];cur=[]
-for w in W:
+for w in [w for w in W if w['sc']!='hook']:   # the hook question is the title itself
     if cur and (w['sc']!=cur[0]['sc'] or len(' '.join(x['w'] for x in cur)+' '+w['w'])>19 or len(cur)>=3 or re.search(r'[.?!,]$',cur[-1]['w']) or w['s']-cur[-1]['s']>1.0): groups.append(cur);cur=[]
     cur.append(w)
 groups.append(cur)
