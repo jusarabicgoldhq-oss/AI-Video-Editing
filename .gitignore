@@ -1,0 +1,10 @@
+# Client media: kept out because this repository is public
+qa-jantung/assets/talent.mp4
+qa-jantung/assets/voice.m4a
+qa-jantung/assets/sfx/
+qa-jantung/assets/img/heart.png
+# Generated
+qa-jantung/renders/
+.hyperframes/
+node_modules/
+__pycache__/
