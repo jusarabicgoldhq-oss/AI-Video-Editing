@@ -9,7 +9,11 @@ for f,s,d,vol in re.findall(r'src="assets/sfx/(\w+)\.mp3" data-start="([\d.]+)" 
     if f not in C: C[f]=rd(f'{R}/{slug}/assets/sfx/{f}.mp3')
     i=int(float(s)*48000); x=C[f][:int(float(d)*48000)][:len(mix)-i]; mix[i:i+len(x)]+=x*float(vol)
 np.clip(mix,-.98,.98).tofile(D+'mix.f32')
-r=sp.Popen(['ffmpeg','-v','error','-i',f'{R}/{slug}/assets/base.mp4','-vf',f'scale={W}:{H}','-pix_fmt','bgr24','-f','rawvideo','-'],stdout=sp.PIPE)
+# colour grade (grade.cube, made by grade.py) on the talent and set only; stock inserts and the black-and-white opening keep their own colours
+import importlib; Sp=importlib.import_module('specs.'+slug); E=json.load(open(D+'edl.json')); t=Time(E); no=[(round(t(x[2])*30),round(t(x[3])*30)-1) for x in Sp.ITEMS if x[0]=='foot']
+if Sp.HOOK.get('style')=='monitor': no.append((0,E['hook']-1))
+GR=f",lut3d={R}/grade.cube:enable='not("+'+'.join(f'between(n,{a},{b})' for a,b in no+[(-2,-1)])+")'"
+r=sp.Popen(['ffmpeg','-v','error','-i',f'{R}/{slug}/assets/base.mp4','-vf',f'scale={W}:{H},format=gbrp{GR}','-pix_fmt','bgr24','-f','rawvideo','-'],stdout=sp.PIPE)
 o=sp.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','30','-i','-','-f','f32le','-ar','48000','-ac','2','-i',D+'mix.f32','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-preset','faster' if FIN else 'veryfast','-crf','18' if FIN else '23','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','aac','-b:a','256k' if FIN else '128k','-movflags','+faststart','-shortest',f'{R}/renders/{"final/" if FIN else ""}{slug}.mp4'],stdin=sp.PIPE)
 S=set(ch); last=None
 for f in range(N):
