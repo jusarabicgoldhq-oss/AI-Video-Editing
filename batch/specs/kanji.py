@@ -1,8 +1,8 @@
 TITLE="Q&A Kanji vs Fiber"
 DESK=[(0,1506),(1080,1446)]
-HOOK=dict(at=.35,len=4.1,foot='kj_hook',lines=[('h1','TAK MAKAN<br>MANIS PUN…',0),('hs','tapi kenapa',1.84),('h2','GULA TETAP<br>NAIK?',2.88)])
+HOOK=dict(style='graph',E=[(47.8,50.08,"Makan nasi dagang ke, makan roti putih,"),(50.92,54.34,"tinggi kita punya kanji, apa berlaku?"),(54.94,56.82,"Gula kita akan cepat naik!")])
 E=[
-(0.81,8.02,"Assalamualaikum warahmatullahi wabarakatuh dan salam sejahtera, jumpa lagi dengan Uncle Doni, Dietitian Otot Malaysia,"),
+(0.81,8.02,"Assalamualaikum warahmatullahi wabarakatuh dan salam sejahtera, jumpa lagi dengan Uncle Doni, Dietitian Otai Malaysia,"),
 (8.47,13.36,"untuk Komuniti Sihat DICCI. Soalan yang Tuan Amir tanyakan adalah,"),
 (14.46,19.16,"apa pentingnya kita tahu tentang makanan kanji, dan juga dengan makanan fiber?"),
 (19.79,21.18,"Kita revise balik."),
@@ -42,7 +42,7 @@ E=[
 (261.73,268.08,"So buang air besar apa, tiga hari sekali. Buang yang bagus, tiap-tiap pagi kena buang air besar. Itu paling bagus."),
 (271.20,275.80,"Kita ada serat tadi tu yang tak hadam, menyebabkan najis kita lebih besar."),
 (276.13,279.66,"Senang kita rasa nak buang. Dan tambah dengan air lagi, lagi volume, lagi besar."),
-(281.03,291.53,"Sangat penting untuk kita tahu makanan yang berkanji, makanan yang berserat, kerana itu akan membantu dalam kesihatan tubuh badan kita. Jumpa lagi dari Uncle Doni, Dietitian Otot Malaysia."),
+(281.03,291.53,"Sangat penting untuk kita tahu makanan yang berkanji, makanan yang berserat, kerana itu akan membantu dalam kesihatan tubuh badan kita. Jumpa lagi dari Uncle Doni, Dietitian Otai Malaysia."),
 ]
 ITEMS=[
 ('name','uncle@5.5',10.5),

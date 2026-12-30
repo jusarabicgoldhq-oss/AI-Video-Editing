@@ -21,12 +21,13 @@ def reader(src,ss,n,vf):
         if len(b)==W*H*3: last=np.frombuffer(b,np.uint8).reshape(H,W,3)
         yield last
     p.stdout.close(); p.wait()
-def talent(src,n):
+def talent(src,n,f0=None):
+    k=-1
     r=[np.zeros((1,1,1,1),np.float32)]*4; first=True
     for im in reader(D+'in.mov',src,n,VF):
         x=(cv2.resize(im,(MW,MH),interpolation=cv2.INTER_AREA) if not FIN else im).astype(np.float32).transpose(2,0,1)[None]/255
         for _ in range(3 if first else 1): fg,a,*r=net.run([],{'src':x,**{f'r{i+1}i':r[i] for i in range(4)},'downsample_ratio':np.array([DS],np.float32)})
-        first=False; a=a[0,0]
+        first=False; a=a[0,0]; k+=1; wl=wall if f0 is None else behind(f0+k)
         if FIN: f=fg[0].transpose(1,2,0)*255
         else: a=cv2.resize(a,(W,H),interpolation=cv2.INTER_LINEAR); f=im.astype(np.float32)
         a=np.clip((a-.1)/.82,0,1)
@@ -35,10 +36,10 @@ def talent(src,n):
         if not FIN:   # quick despill: outline takes a little of the wall tone
             ed=(a*(1-a)*4)[...,None]; f=f*(1-.35*ed)+wall*.35*ed
         q=cv2.resize(a,(W//4,H//4)); sh=cv2.resize(cv2.GaussianBlur(q,(0,0),13*K),(W,H)); cs=cv2.resize(np.roll(cv2.GaussianBlur(q,(0,0),7*K),int(7*K),0),(W,H))
-        bg=wall*(1-.13*sh[...,None])
+        bg=wl*(1-.13*sh[...,None])
         if getattr(S,'KEEP_TABLE',False): tb=np.clip(im.astype(np.float32)*1.04+4,0,255); al=np.maximum(a*(1-tm),0)[...,None]; o=f*al+bg*(1-al); o=o*(1-tm[...,None])+tb*tm[...,None]
         else: bg=bg*(1-tm[...,None])+(tab*(1-.32*cs[...,None]))*tm[...,None]; o=f*a[...,None]+bg*(1-a[...,None])
-        yield np.clip(o,0,255).astype(np.uint8)
+        yield np.clip(o,0,255).astype(np.uint8) if f0 is None else look(np.clip(o,0,255),f0+k)
 crop=f'fps=30,scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}'
 def hook(n):
     for k,f in enumerate(reader(need(f"{LIB}/{S.HOOK['foot']}.mp4"),S.HOOK.get('ss',0),n,crop)):
@@ -52,9 +53,11 @@ def need(f):   # an insert may still be downloading
         if os.path.exists(f) and time.time()-os.path.getmtime(f)>4: return f
         time.sleep(2)
     raise SystemExit('missing '+f)
+from hookfx import *
+setup(globals())
 # plan: segments of output frames
-seg=[('hook',0,E['hook'],0)]+[('tal',c['f'],c['n'],c['src']) for c in E['cuts']]
-cover=[]
+seg=([('htal',c['f'],c['n'],c['src']) for c in E['hcuts']] or [('hook',0,E['hook'],0)])+[('tal',c['f'],c['n'],c['src']) for c in E['cuts']]
+cover=hook_cover()
 for x in S.ITEMS:
     if x[0]=='foot': a,b=round(t(x[2])*30),round(t(x[3])*30); cover.append((a,b,x[1],x[4] if len(x)>4 else 0)); assert b>a,x
     if x[0] in ('list','stat','grid','vs'): a,b=round(t(x[1])*30)+5,round(t(x[2])*30)-1; cover.append((a,b,None,0)); assert b>a,x
@@ -70,15 +73,16 @@ for k,f,n,src in seg:
         cur=b
     if cur<f+n: out.append((k,cur,f+n-cur,src+(cur-f)/30))
 out+=[('foot' if s else 'set',a,b-a,ss,s) for a,b,s,ss in cover]; out.sort(key=lambda x:x[1])
+if 'hook' in sys.argv: out=[x for x in out if x[1]<E['hook']]   # only the opening, to reuse an earlier body
 # split work evenly by talent frames
-tot=sum(x[2] for x in out if x[0]=='tal'); acc=0; mine=[]
+tot=sum(x[2] for x in out if x[0] in ('tal','htal')); acc=0; mine=[]
 for x in out:
     p=min(parts-1,int(acc/tot*parts)); 
-    if x[0]=='tal': acc+=x[2]
+    if x[0] in ('tal','htal'): acc+=x[2]
     if p==part: mine.append(x)
 enc=sp.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r','30','-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-preset','veryfast','-crf','17' if FIN else '20','-g','15','-threads','1','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',f'{D}p{part}.mp4'],stdin=sp.PIPE)
 n=0
 for x in mine:
-    g=hook(x[2]) if x[0]=='hook' else talent(x[3],x[2]) if x[0]=='tal' else reader(need(f'{LIB}/{x[4]}.mp4'),x[3],x[2],crop) if x[0]=='foot' else (wall.astype(np.uint8) for _ in range(x[2]))
+    g=hook(x[2]) if x[0]=='hook' else talent(x[3],x[2]) if x[0]=='tal' else talent(x[3],x[2],x[1]) if x[0]=='htal' else reader(need(f'{LIB}/{x[4]}.mp4'),x[3],x[2],crop) if x[0]=='foot' else (wall.astype(np.uint8) for _ in range(x[2]))
     for f in g: enc.stdin.write(f.tobytes()); n+=1
 enc.stdin.close(); enc.wait(); print(slug,part,n,'frames',flush=True)

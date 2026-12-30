@@ -2,7 +2,7 @@ TITLE="Promo Jantung Sumbat"
 DESK=[(0,1404),(1080,1263)]
 HOOK=dict(at=.35,len=4.5,foot='pj_hook',lines=[('h1','JANTUNG<br>SUMBAT…',0),('hs','betul ke sebab makanan',1.84),('h2','BERLEMAK<br>JE?',3.5)])
 E=[
-(0.04,8.89,"Assalamualaikum warahmatullahi wabarakatuh dan salam sejahtera dari Uncle Doni, Dietitian Otot Malaysia, untuk Komuniti Sihat DICCI."),
+(0.04,8.89,"Assalamualaikum warahmatullahi wabarakatuh dan salam sejahtera dari Uncle Doni, Dietitian Otai Malaysia, untuk Komuniti Sihat DICCI."),
 (10.27,13.16,"Ramai orang ada masalah jantung sumbat, kan?"),
 (17.10,19.93,"Banyak orang jantung sumbat, tapi"),
 (20.26,21.29,"apa sebabnya?"),
@@ -10,7 +10,7 @@ E=[
 (26.92,32.98,"Jadi, bila kita nak tahu lebih lanjut, tunggu minggu depan. Uncle Doni akan kupas"),
 (33.28,39.79,"tentang jenis-jenis lemak. Dan mana lemak-lemak yang bahaya, mana lemak-lemak yang sihat untuk kita."),
 (40.18,46.24,"Supaya kita boleh jaga makanan kita dan jaga jantung kita. Jumpa lagi minggu depan."),
-(46.57,49.62,"Dari Uncle Doni, Dietitian Otot Malaysia."),
+(46.57,49.62,"Dari Uncle Doni, Dietitian Otai Malaysia."),
 ]
 ITEMS=[
 ('name','uncle@5','ramai@10.4'),

@@ -4,20 +4,18 @@ import json,re,html,sys,importlib,os
 from common import *
 slug=sys.argv[1]; PV='final' not in sys.argv; S=importlib.import_module('specs.'+slug); E=json.load(open(f'{WORK}/{slug}/edl.json')); W=E['words']; END=E['total']; t=Time(E)
 body=[];js=[];sfx=[];A=body.append;J=js.append
-DUR=dict(whoosh=.75,ting=.85,boom=1.4,click=.2,correct=.84,wrong=.76,camera=.25,metallic_riser=1.7,met_rising=1.07,fastcut=2.53)
+DUR=dict(whoosh=.75,ting=.85,boom=1.4,click=.2,correct=.84,wrong=.76,camera=.25,metallic_riser=1.7,met_rising=1.07,fastcut=2.53,heartbeat=.5,flatline=1.6,pop=.12,scratch=.42,swell=.9)
 def snd(f,s,v=.4): sfx.append((f,max(0,round(s,3)),v))
 def clip(id,s,en,cls,inner,z,style=''):
-    assert en-s>.25 or cls=='cap',('too short',id,s,en,inner[:80])
+    assert en-s>.2 or cls=='cap',('too short',id,s,en,inner[:80])
     A(f'<div id="{id}" class="clip {cls}" data-start="{s:.3f}" data-duration="{en-s:.3f}" style="z-index:{z};{style}">{inner}</div>')
 def pop(sel,s,frm='scale:.4,opacity:0',to='scale:1,opacity:1',d=.38): J(f'tl.fromTo("{sel}",{{{frm}}},{{{to},duration:{d},ease:"back.out(1.6)"}},{s:.3f});')
 def out(sel,en): J(f'tl.to("{sel}",{{opacity:0,duration:.18,ease:"power1.in"}},{en-.18:.3f});')
 def scene(id,s,en,inner):
     clip(id,s,en,'full setbg',f'<div class="dim"></div>{inner}',12); J(f'tl.fromTo("#{id}",{{opacity:0}},{{opacity:1,duration:.15,ease:"none"}},{s:.3f});'); snd('whoosh',s-.12,.2)
 # hook: big question lines, each on its spoken word
-H=S.HOOK; h=E['hook']/FPS; ls=H['lines']  # (class, html, seconds into the voice-over)
-clip('hook',H['at']+ls[0][2],h,'hook','<div class="htxt">'+''.join(f'<div class="{c}" id="h{i}">{x}</div>' for i,(c,x,_) in enumerate(ls))+'</div>',30)
-for i,(c,x,k) in enumerate(ls): J(f'tl.fromTo("#h{i}",{{scale:1.35,opacity:0}},{{scale:1,opacity:1,duration:.28,ease:"power4.out"}},{H["at"]+k:.3f});')
-k=H['at']+ls[-1][2]; snd('whoosh',.38,.4); snd('metallic_riser',max(0,k-1.7),.4); snd('boom',k,.36); snd('ting',h-.7,.28)
+H=S.HOOK; h=E['hook']/FPS; ls=H.get('lines')  # (class, html, seconds into the voice-over)
+import hooks; hooks.draw(globals())
 hold=[]   # full-screen moments (no camera push underneath)
 SRC={}
 for i,x in enumerate(S.ITEMS):
@@ -58,15 +56,15 @@ for i,c in enumerate(E['cuts']):
         J(f'tl.set("#cam",{{scale:1}},{p:.3f});'); cur=max(cur,q)
     if e-cur>.05: J(f'tl.fromTo("#cam",{{scale:{f(cur):.4f}}},{{scale:{b},duration:{e-cur-.002:.3f},ease:"none",immediateRender:false}},{cur:.3f});')
 # captions
-groups=[];cur=[]
-for w in W:
+groups=[];cur=[];HG=0
+for w in E['hwords']+[dict(x,sc=x['sc']+100) for x in W]:
     if cur and (w['sc']!=cur[0]['sc'] or len(' '.join(x['w'] for x in cur)+' '+w['w'])>19 or len(cur)>=3 or re.search(r'[.?!,]$',cur[-1]['w']) or w['s']-cur[-1]['s']>1.0): groups.append(cur);cur=[]
     cur.append(w)
 groups.append(cur)
 for i,g in enumerate(groups):
-    s=g[0]['s']; nx=groups[i+1][0]['s'] if i+1<len(groups) else END; en=min(nx,g[-1]['e']+.45)
+    s=g[0]['s']; nx=groups[i+1][0]['s'] if i+1<len(groups) else END; en=min(nx,g[-1]['e']+.45,h if s<h-.01 else END)
     if en-s<.04: continue
-    clip(f'c{i}',s,en,'cap',' '.join(f'<span id="c{i}w{j}">{html.escape(w["w"])}</span>' for j,w in enumerate(g)),40)
+    clip(f'c{i}',s,en,'cap',' '.join(f'<span id="c{i}w{j}">{html.escape(w["w"])}</span>' for j,w in enumerate(g)),40,f'top:{H["cap"]}px' if s<h-.01 and 'cap' in H else '')
     for j,w in enumerate(g):
         J(f'tl.set("#c{i}w{j}",{{color:"#FFE01B"}},{w["s"]:.3f});')
         if j+1<len(g): J(f'tl.set("#c{i}w{j}",{{color:"#FFFFFF"}},{g[j+1]["s"]:.3f});')

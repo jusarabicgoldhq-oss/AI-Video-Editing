@@ -1,10 +1,11 @@
 TITLE="Q&A Jenis Lemak (Kolesterol)"
 DESK=[(0,1716),(180,1665),(360,1629),(540,1611),(720,1602),(900,1608),(1080,1620)]
 KEEP_TABLE=True
-HOOK=dict(at=.35,len=5.1,foot='jl_hook',lines=[('h1','KOLES&shy;TEROL<br>TU JAHAT…',0),('hs','atau sebenarnya kita',2.08),('h2','PERLUKAN<br>DIA?',4.08)])
+HOOK=dict(style='behind',y=215,size=330,chip=1420,E=[(51.1,57.0,"Jangan kata kolesterol ni tak bagus, kolesterol bagus! Yang tak bagusnya ialah bila kolesterol tu tinggi je.")],
+ words=[('KOLESTEROL',(11,51,66),None),('KOLESTEROL',(20,128,94),('kolesterol',1)),('KOLESTEROL',(211,32,42),('tinggi',))])
 SPOKEN={'5.2':'limaperpuluhandua','3.':'tiga','9,':'sembilan','10':'sepuluh'}
 E=[
-(0.63,8.15,"Assalamualaikum warahmatullahi wabarakatuh dan salam sejahtera dari Uncle Doni, Dietitian Otot Malaysia, untuk Komuniti Sihat DICCI."),
+(0.63,8.15,"Assalamualaikum warahmatullahi wabarakatuh dan salam sejahtera dari Uncle Doni, Dietitian Otai Malaysia, untuk Komuniti Sihat DICCI."),
 (14.14,17.48,"Sekarang kita pergi, apakah jenis-jenis lemak dalam darah kita?"),
 (18.54,21.62,"Jenis-jenis lemak yang ada dalam darah ada dua yang utama."),
 (24.09,30.56,"Satu, triglycerides atau trigliserida. Yang kedua adalah kolesterol. Ini dua yang utama. Kalau orang buat kuis, kita"),

@@ -1,10 +1,10 @@
 TITLE="Q&A Kaitan Kolesterol, Lemak Dengan Jantung"
 DESK=[(0,1611),(360,1545),(540,1521),(810,1518),(1080,1539)]
 KEEP_TABLE=True
-HOOK=dict(at=.35,len=4.6,foot='kl_hook',lines=[('h1','MAKAN SEDAP,<br>BERLEMAK…',0),('h2','JANTUNG<br>TAHAN KE?',2.96)])
+HOOK=dict(style='monitor',E=[(210.22,216.8,"Bila jantung tak larat nak kerja, dia pun berhenti, kita pun berhenti jadi orang. Matilah kita.")])
 SPOKEN={'10%':'sepuluhpersen','100%.':'seratuspersen'}
 E=[
-(0.98,8.82,"Assalamualaikum warahmatullahi wabarakatuh. Salam sejahtera dari Uncle Doni, Dietitian Otot Malaysia, untuk Komuniti Sihat DICCI."),
+(0.98,8.82,"Assalamualaikum warahmatullahi wabarakatuh. Salam sejahtera dari Uncle Doni, Dietitian Otai Malaysia, untuk Komuniti Sihat DICCI."),
 (9.31,12.74,"Soalan yang kita terima daripada Tuan Amir,"),
 (14.49,20.92,"bagaimana hubung kait antara makanan berlemak, makanan berkolesterol, dengan kesihatan jantung?"),
 (21.43,22.93,"Kita recap balik."),
@@ -45,7 +45,7 @@ E=[
 (221.85,225.78,"ada hubung kait rapat antara makanan yang berlemak, makanan yang kolesterol,"),
 (226.24,230.10,"dalam kesihatan jantung. Jadi kita kena hati-hati, kita kena jaga"),
 (230.44,233.79,"supaya jantung kita sentiasa dalam keadaan baik."),
-(234.22,238.89,"Okey, jumpa lagi dari Uncle Doni, Dietitian Otot Malaysia, untuk Komuniti Sihat DICCI."),
+(234.22,238.89,"Okey, jumpa lagi dari Uncle Doni, Dietitian Otai Malaysia, untuk Komuniti Sihat DICCI."),
 ]
 ITEMS=[
 ('name','uncle@5',9.3),

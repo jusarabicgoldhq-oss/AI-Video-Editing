@@ -1,8 +1,8 @@
 TITLE="Promo Lemak"
 DESK=[(0,1461),(1080,1224)]
-HOOK=dict(at=.35,len=5.0,foot='pl_hook',lines=[('h1','KOLESTEROL<br>TU LEMAK KE?',0),('hs','Atau lemak tu…',2.24),('h2','KOLES&shy;TEROL?',4.45)])
+HOOK=dict(style='drop',at=.35,len=5.0,foot='pl_hook',lines=[('h1','KOLESTEROL<br>TU LEMAK KE?',0),('hs','Atau lemak tu…',2.24),('h2','KOLES&shy;TEROL?',4.45)])
 E=[
-(0.04,8.87,"Assalamualaikum warahmatullahi wabarakatuh dan salam sejahtera dari Uncle Doni, Dietitian Otot Malaysia, untuk Komuniti Sihat DICCI."),
+(0.04,8.87,"Assalamualaikum warahmatullahi wabarakatuh dan salam sejahtera dari Uncle Doni, Dietitian Otai Malaysia, untuk Komuniti Sihat DICCI."),
 (11.62,16.97,"Kita akan berkongsi dengan anda semua tajuk yang lebih best minggu depan."),
 (17.32,20.20,"Iaitu apa? Tajuk pasal lemak. Kita akan cerita pasal apa?"),
 (20.51,25.38,"Apakah fungsi lemak itu semua? Jenis-jenis lemak itu,"),
@@ -10,7 +10,7 @@ E=[
 (30.98,33.22,"bagaimana lemak tu disimpan."),
 (33.64,37.50,"Dan ada orang selalu tanya, eh lemak sakit jantung?"),
 (37.68,44.05,"Kolesterol, lemak tu kolesterol ke? Kolesterol tu lemak ke? Okey, tunggu Mak Ngah, Pak Ngah minggu depan, insya-Allah kita kongsikan."),
-(44.36,50.71,"Jumpa lagi minggu depan. Assalamualaikum dan salam sejahtera dari Uncle Doni, Dietitian Otot Malaysia."),
+(44.36,50.71,"Jumpa lagi minggu depan. Assalamualaikum dan salam sejahtera dari Uncle Doni, Dietitian Otai Malaysia."),
 ]
 ITEMS=[
 ('name','uncle@5',11.8),

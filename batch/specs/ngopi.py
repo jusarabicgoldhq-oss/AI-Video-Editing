@@ -1,8 +1,10 @@
 TITLE="Q&A Bahaya Ngopi & Ngeteh"
 DESK=[(0,1464),(1080,1299)]
-HOOK=dict(at=.35,len=3.8,foot='ng_hook',lines=[('h1','HARI-HARI<br>NGETEH…',0),('hs','berapa banyak',1.76),('h2','GULA KITA<br>MINUM?',2.48)])
+HOOK=dict(style='rush',E=[(21.42,21.98,"Ngeteh,"),(22.02,23.33,"kopi lah,"),(23.47,26.28,"minum teh tarik lah, hampir setiap hari."),(26.68,29.42,"Tapi dah ada kencing manis. Ya Allah, ya Tuhanku.")],
+ cuts=[('ng_hook',None,('kopi',),0),('ng_kopi',('kopi',),('minum',),1),('ng_susu',('minum',),('hampir',),0)],
+ shots=[('TEH',None,('kopi',)),('KOPI',('kopi',),('minum',)),('TEH TARIK',('minum',),('hampir',))])
 E=[
-(0.04,7.31,"Assalamualaikum warahmatullahi wabarakatuh. Salam sejahtera dari Uncle Doni, Dietitian Otot Malaysia, untuk Komuniti Sihat DICCI."),
+(0.04,7.31,"Assalamualaikum warahmatullahi wabarakatuh. Salam sejahtera dari Uncle Doni, Dietitian Otai Malaysia, untuk Komuniti Sihat DICCI."),
 (7.95,10.80,"Soalan menarik lagi datang pada Uncle Doni."),
 (11.56,20.63,"Apa cerita Mak Ngah, Pak Ngah, Pak Long, Pak Andak ni yang asyik minum ngeteh? Kita orang Johor panggil ngeteh. Jawa kan, ngeteh."),
 (21.40,26.25,"Ngeteh, kopi lah, minum teh tarik lah, hampir setiap hari."),
@@ -29,7 +31,7 @@ E=[
 (151.62,155.14,"Adakah ini yang kita nak? Kita nak jadi orang yang sihat."),
 (155.72,164.28,"Tapi kerana kita tak kawal, jadi masalah, rosak mata kita, rosak saraf kita, rosak jantung kita, rosak buah pinggang kita."),
 (164.64,169.60,"Kena dialisis lagi, belanja dialisis lagi, untuk kawal kita punya kerosakan buah pinggang kita."),
-(171.85,183.22,"Kita betul-betul kena hati-hati. Janganlah makan berlebihan gula kalau tahu kita ni dalam keadaan memang dah ada penyakit-penyakit. Jumpa lagi dari Uncle Doni, Dietitian Otot Malaysia."),
+(171.85,183.22,"Kita betul-betul kena hati-hati. Janganlah makan berlebihan gula kalau tahu kita ni dalam keadaan memang dah ada penyakit-penyakit. Jumpa lagi dari Uncle Doni, Dietitian Otai Malaysia."),
 ]
 ITEMS=[
 ('name','uncle@4.5',11.5),

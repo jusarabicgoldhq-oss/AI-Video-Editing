@@ -1,9 +1,11 @@
 TITLE="Q&A Bahaya Diabetes Dibiarkan"
 DESK=[(0,1464),(1080,1335)]
-HOOK=dict(at=.35,len=3.55,foot='db_hook',lines=[('h1','KENCING<br>MANIS',0),('hs','DIBIARKAN…',.76),('h2','ORGAN MANA<br>ROSAK?',2.16)])
+HOOK=dict(style='split',cap=1500,E=[(103.5,105.83,"Rosak mata, mata dia rosak."),(154.46,154.92,"Hitam"),(155.1,156.56,"kaki dia, gangren."),(9.56,11.2,"Apa berlaku"),(11.5,15.62,"kalau kita sentiasa ada gula yang tinggi dalam darah kita? Bahaya tak bahaya?")],
+ tops=[('db_mata',None,1,.1),('db_kaki',('hitam',),0,.3),('db_hook',('apa',),6,.36)],
+ seam=[('ROSAK MATA',('rosak',),''),('KAKI HITAM',('hitam',),''),('APA BERLAKU?',('apa',),''),('GULA TINGGI…',('kalau',),''),('BAHAYA TAK?',('bahaya',),'bad')])
 SPOKEN={'4,':'empat','5,':'lima','6.':'enam','6,':'enam','8,':'lapan','9,':'sembilan','10.':'sepuluh','10,':'sepuluh','11':'sebelas','21.':'duapuluhsatu'}
 E=[
-(0.43,7.69,"Assalamualaikum warahmatullahi wabarakatuh dan salam sejahtera dari Uncle Doni, Dietitian Otot Malaysia, dalam Komuniti Sihat DICCI."),
+(0.43,7.69,"Assalamualaikum warahmatullahi wabarakatuh dan salam sejahtera dari Uncle Doni, Dietitian Otai Malaysia, dalam Komuniti Sihat DICCI."),
 (8.13,11.18,"Soalan yang menarik. Apa berlaku"),
 (11.54,15.56,"kalau kita sentiasa ada gula yang tinggi dalam darah kita? Bahaya tak bahaya?"),
 (20.58,26.64,"Ingat tak, kalau kita ni ditest oleh doktor, tiap-tiap kali je tahap gula darah kita"),
@@ -30,7 +32,7 @@ E=[
 (160.57,168.46,"diabetes tadi itu. Sebab apa? Gula sentiasa tinggi dalam badan, dan badan tak boleh nak selesaikan dengan kombinasi dengan insulin dia, terkawal. Mungkin"),
 (168.79,174.41,"dia makan gula berlebihan, ataupun langsung tak makan ubat yang boleh membekalkan insulin dalam badan."),
 (174.69,182.59,"Sebab itulah kita kena berhati-hati supaya kita regulate ataupun kawal kita punya paras gula biasa, normal, ikut bacaan yang disarankan oleh doktor."),
-(183.15,194.14,"Barulah kita boleh mengelakkan daripada penyakit kencing manis dan juga penyakit-penyakit yang datang daripada diabetes ni. Jumpa lagi dari Dietitian Otot Malaysia."),
+(183.15,194.14,"Barulah kita boleh mengelakkan daripada penyakit kencing manis dan juga penyakit-penyakit yang datang daripada diabetes ni. Jumpa lagi dari Dietitian Otai Malaysia."),
 ]
 ITEMS=[
 ('name','uncle@4.5',8.2),
