@@ -7,7 +7,7 @@ slug,part,parts=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]); FIN='final' in sy
 S=importlib.import_module('specs.'+slug); D=f'{WORK}/{slug}/'; E=json.load(open(D+'edl.json')); t=Time(E)
 W,H=(1080,1920) if FIN else (540,960); K=W/1080; MW,MH=(720,1280) if FIN else (360,640); DS=.4 if FIN else .75
 o=ort.SessionOptions(); o.intra_op_num_threads=1; o.inter_op_num_threads=1
-net=ort.InferenceSession(os.environ['RVM50' if FIN else 'RVM'],o,providers=['CPUExecutionProvider'])
+net=ort.InferenceSession(os.environ['RVM50' if FIN and not os.environ.get('FAST') else 'RVM'],o,providers=['CPUExecutionProvider'])
 VF=f"zscale=pin=bt2020:p=bt709:tin=bt709:t=bt709:min=2020_ncl:m=bt709:rin=tv:r=tv,scale={W}:{H},fps=30"
 wall=cv2.GaussianBlur(cv2.resize(cv2.imread(f'{R}/{slug}/assets/set.jpg')[:,:,::-1],(W,H),interpolation=cv2.INTER_CUBIC),(0,0),2*K+.01).astype(np.float32)
 # table: S.DESK = edge points (x,y) in 1080x1920; S.KEEP_TABLE keeps the real (already white) table

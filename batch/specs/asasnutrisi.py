@@ -1,7 +1,6 @@
 TITLE="Pengenalan 6 Asas Nutrisi"
 DESK=[(0,1535),(540,1550),(1080,1564)]
 RED_CHAIR=False
-SONG=(91,150)      # he sings here: keep longer breaths
 HOOK=dict(style='hilang',E=[(31.08,31.95,"Untuk sihat,"),(32.08,37.0,"kita tak boleh hilang, tak boleh lari daripada enam nutrien utama makanan kita."),(37.26,38.62,"Apa nutrien utama tu?")])
 E=[
 (0.72,6.32,"Assalamualaikum warahmatullahi wabarakatuh. Salam sejahtera, Uncle Doni,"),
@@ -19,20 +18,6 @@ E=[
 (62.51,64.46,"Yang keempat adalah air."),
 (65.27,69.17,"Yang kelima adalah vitamin dan akhir sekali adalah"),
 (70.16,71.71,"mineral. Okey."),
-(72.29,75.55,"Saya nak anda semua supaya ingat, Mak Ngah,"),
-(75.79,78.72,"Pak Ngah kan, kalau nak ingat tentang tu, kita buat lagu."),
-(91.74,95.36,"Tubuh badan kita"),
-(96.04,101.2,"perlukan enam nutrien utama"),
-(101.73,106.9,"untuk menjaga kesihatan kita"),
-(107.6,112.2,"agar sihat sentiasa."),
-(112.94,116.5,"Tetapi apakah"),
-(117.13,120.95,"jawapan-jawapannya?"),
-(121.44,125.86,"Maka kita ulas bersama."),
-(126.41,130.78,"Agar fahami semuanya,"),
-(131.58,136.1,"karbohidrat, protein, lemak dan air,"),
-(136.72,140.03,"vitamin dan juga mineral"),
-(140.41,145.0,"adalah enam nutrien utama"),
-(145.54,149.98,"yang perlu kita ambil bersama."),
 (151.0,153.42,"Cukuplah setakat ni, nanti kita ulas lagi."),
 (154.5,155.43,"Secara ringkasnya,"),
 (155.8,158.01,"untuk salam perkenalan enam nutrien,"),
@@ -58,12 +43,7 @@ ITEMS=[
 ('pill','Vitamin','kelima@66','akhir@68','5'),
 ('foot','as_mineral','adalah@69','okey.@71.4',0),
 ('pill','Mineral','akhir@68','okey.@71.4','6'),
-('pill','Nak senang ingat? Nyanyi!','kalau@76.5',91.7),
-('pill','♪ Lagu 6 Nutrien',91.8,101.7),
-('foot','as_vitamin','menjaga@102.5','agar@108',5),
-('pill','♪ Agar sihat sentiasa','agar@108',112.9),
-('grid','karbohidrat,@132','adalah@141','♪ 6 Nutrien Utama',[('nasi','Karbohidrat','karbohidrat,@132'),('protein','Protein','protein,@133.5'),('lemak','Lemak','lemak@134.5'),('air','Air','air,@135.5'),('vitamin','Vitamin','vitamin@137'),('mineral','Mineral','mineral@139.5')]),
-('pill','Ambil semua, setiap hari','perlu@146',154.4),
+('grid','secara@154.5','pastikan@158','6 Nutrien Utama',[(k,l,'secara@154.5') for k,l in (('nasi','Karbohidrat'),('protein','Protein'),('lemak','Lemak'),('air','Air'),('vitamin','Vitamin'),('mineral','Mineral'))]),
 ('pill','Siri seterusnya: lebih mendalam','mengikuti@160','jumpa@165'),
 ('name','jumpa@165','end'),
 ]
