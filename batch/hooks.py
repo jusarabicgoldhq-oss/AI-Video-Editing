@@ -55,3 +55,45 @@ def draw(g):
         big('bh0','<span class="seam bad">✕ Tak bagus?</span>',a,b,H['chip'],frm='rotation:-8,scale:1.5,opacity:0',to='rotation:-3,scale:1,opacity:1'); snd('wrong',a,.4)
         big('bh1','<span class="seam ok">✓ Bagus!</span>',w('bagus',1),w('yang')-.02,H['chip'],frm='rotation:8,scale:1.5,opacity:0',to='rotation:2,scale:1,opacity:1'); snd('correct',w('bagus',1),.4)
         big('bh2','<span class="seam bad">Bila terlalu tinggi</span>',c,h,H['chip'],frm='y:60,opacity:0',to='y:0,opacity:1'); snd('swell',c-.8,.3); snd('boom',c,.35); snd('click',0,.5); flash(h,d=.24)
+    elif s=='karaoke':             # he sings: words fill with colour as they are sung, notes float beside
+        ws=E['hwords']; L=H['lines']; n0=[0]
+        for i,(txt,a,b) in enumerate(L):
+            g=ws[a:b]; st=max(0,g[0]['s']-.05); en=ws[L[i+1][1]]['s']-.08 if i==0 else h
+            top=150 if i==0 else (70 if i==1 else 200)
+            clip(f'kr{i}',st if i<2 else ws[L[1][1]]['s']-.05,en,'hb','<div class="kar">'+' '.join(f'<span class="kw">{k["w"]}<i id="kr{i}w{j}">{k["w"]}</i></span>' for j,k in enumerate(g))+'</div>',35,f'top:{top}px')
+            for j,k in enumerate(g): J(f'tl.fromTo("#kr{i}w{j}",{{clipPath:"inset(0% 100% 0% 0%)"}},{{clipPath:"inset(0% 0% 0% 0%)",duration:{max(.2,k["e"]-k["s"]-.05):.3f},ease:"none"}},{k["s"]:.3f});'); snd('pop',k['s'],.35)
+        for i,(x,y,r) in enumerate([(70,470,-12),(915,430,14),(130,700,10),(880,690,-10)]):
+            a=.3+i*.55; clip(f'nt{i}',a,h,'hb',f'<div id="nt{i}-t" class="note" style="left:{x}px">{"♪♫"[i%2]}</div>',34,f'top:{y}px'); J(f'tl.fromTo("#nt{i}-t",{{scale:0,rotation:{r*3}}},{{scale:1,rotation:{r},duration:.4,ease:"back.out(2)"}},{a:.3f});')
+            b=a+.4
+            while b<h-.7: J(f'tl.to("#nt{i}-t",{{y:{-26 if int((b-a)/.6)%2==0 else 0},duration:.6,ease:"sine.inOut"}},{b:.3f});'); b+=.6
+        snd('ting',ws[5]['s'],.4); snd('swell',h-.85,.2); flash(h,d=.24)
+    elif s=='molekul':             # three sugar rings drop in and link up as he names them
+        big('mk0','<span class="seam">Kenapa kena tahu?</span>',w('kenapa'),w('glukosa')-.05,130,frm='rotation:-6,scale:1.5,opacity:0',to='rotation:-2,scale:1,opacity:1'); snd('scratch',.02,.3)
+        R=[('glukosa','Glukosa','#d3202a','130,8 238,70 238,190 130,252 22,190 22,70',175),('fruktosa','Fruktosa','#e08a00','130,8 244,92 200,232 60,232 16,92',540),('galaktosa','Galaktosa','#14805e','130,8 238,70 238,190 130,252 22,190 22,70',905)]
+        for i,(k,t,col,pts,x) in enumerate(R):
+            a=w(k); clip(f'mk{i+1}',a,h,'hb',f'<div id="mk{i+1}-t" style="position:absolute;left:{x-150}px;width:300px;top:0"><svg viewBox="0 0 260 260" width="300" height="300"><polygon points="{pts}" fill="#fff" stroke="{col}" stroke-width="13" stroke-linejoin="round"/></svg><div class="mol" style="color:{col}">{t}</div></div>',35,'top:16px')
+            J(f'tl.fromTo("#mk{i+1}-t",{{y:-380,rotation:{(-50,40,-40)[i]}}},{{y:0,rotation:0,duration:.42,ease:"back.out(1.5)"}},{a:.3f});'); snd('pop',a+.12,.7); snd('ting',a+.16,.3)
+            if i: clip(f'mb{i}',a+.35,h,'hb',f'<div id="mb{i}-t" style="position:absolute;left:{x-222}px;top:0;width:80px;height:14px;border-radius:7px;background:#0b3342"></div>',34,'top:160px'); J(f'tl.fromTo("#mb{i}-t",{{scaleX:0}},{{scaleX:1,duration:.2}},{a+.35:.3f});')
+        snd('met_rising',w('glukosa')-1.05,.35); snd('camera',h-.05,.5); flash(h,d=.24)
+    elif s=='slot':                # food names spin like a slot machine and always land on the six nutrients
+        F=['Nasi ayam','Nasi lemak','Roti canai','Mi goreng','Laksa','Nasi kerabu','Satay','Capati','Bubur','Kuey teow','Nasi ayam','Nasi lemak','Roti canai','Laksa']; k=w('enam'); hh=200
+        clip('sl',0.05,h,'hb',f'<div class="slot" id="sl-c"><div id="sl-r">'+''.join(f'<div>{x}</div>' for x in F)+'<div class="win">6 NUTRIEN!</div></div><b></b><b class="r"></b></div>',35,'top:70px')
+        J(f'tl.fromTo("#sl-c",{{y:-300}},{{y:0,duration:.3,ease:"back.out(1.4)"}},.05);')
+        n=len(F); J(f'tl.fromTo("#sl-r",{{y:0}},{{y:{-hh*(n-3)},duration:{k-.75:.3f},ease:"none"}},.35);'); J(f'tl.to("#sl-r",{{y:{-hh*n},duration:.42,ease:"back.out(1.2)"}},{k-.38:.3f});')
+        b=.35; st=(k-.75)/(n-3)
+        while b<k-.4: snd('click',b,.5); b+=st
+        snd('correct',k,.4); snd('ting',k+.05,.4); J(f'tl.fromTo("#sl-c",{{scale:1}},{{scale:1.07,duration:.16,yoyo:true,repeat:1,ease:"power2.out"}},{k+.05:.3f});'); snd('whoosh',h-.15,.25); flash(h,d=.24)
+    elif s=='scan':                # skin fat you can see; then the lights go out and a scan line looks for the hidden one
+        a=w('boleh'); b=w('tapi'); c=w('tak'); d=w('belah')
+        big('sc0','<span class="seam">Lemak bawah kulit</span>',.05,a,190,frm='y:-60,opacity:0',to='y:0,opacity:1'); snd('click',.05,.5)
+        big('sc1','<span class="seam ok">✓ Boleh nampak</span>',a,b-.02,190,frm='scale:1.3,opacity:0'); snd('correct',a,.35)
+        big('sc2','<span class="wh">Lemak ketiga…</span>',b,c,200,'wt'); big('sc3','TAK NAMPAK!',c,d,190,'wt xx',frm='scale:2,opacity:0'); snd('swell',b-.2,.35); snd('boom',c,.4)
+        clip('sln',c,d,'hb','<div id="sln-l" class="scanl"></div>',33,'top:760px'); J(f'tl.fromTo("#sln-l",{{y:0}},{{y:760,duration:{(d-c)/2:.3f},ease:"sine.inOut"}},{c:.3f});'); J(f'tl.to("#sln-l",{{y:0,duration:{(d-c)/2-.02:.3f},ease:"sine.inOut"}},{c+(d-c)/2:.3f});')
+        big('sc4','<span class="seam bad xl">Kena belah!</span>',d,h,170,frm='rotation:-8,scale:1.6,opacity:0',to='rotation:-3,scale:1,opacity:1'); snd('scratch',d-.05,.5); flash(d,d=.3); flash(h,d=.24)
+    elif s=='chat':                # his patient's excuses arrive as chat bubbles, then the answer
+        a=w('saya'); b=w('saya',2); c=w('berat'); d=w('macam')
+        for i,(t0,t1,txt,y,cl) in enumerate([(a,c-.03,'Saya tak makan gula dah',60,''),(b,c-.03,'Saya pakai pemanis tiruan je!',190,'')]):
+            clip(f'ch{i}',t0+.02,t1,'hb',f'<div class="bub" id="ch{i}-t">{txt}</div>',35,f'top:{y}px'); J(f'tl.fromTo("#ch{i}-t",{{scale:.3,opacity:0,transformOrigin:"10% 100%"}},{{scale:1,opacity:1,duration:.28,ease:"back.out(1.8)"}},{t0+.02:.3f});'); snd('pop',t0+.04,.8)
+        clip('ch3',c,d-.02,'hb','<div class="bub me" id="ch3-t">Berat okey tak?</div>',35,'top:110px'); J(f'tl.fromTo("#ch3-t",{{scale:.3,opacity:0,transformOrigin:"90% 100%"}},{{scale:1,opacity:1,duration:.28,ease:"back.out(1.8)"}},{c:.3f});'); snd('pop',c+.02,.8); snd('ting',c+.06,.3)
+        big('ch4','<span class="seam bad xl">SAMA JE!</span>',d,h,110,frm='scale:2.2,opacity:0'); snd('wrong',d+.05,.45); snd('boom',d,.25); flash(h,d=.24)
+        J(f'tl.fromTo("#cam",{{scale:1}},{{scale:1.1,duration:.18,ease:"power3.out",immediateRender:false}},{d:.3f});')

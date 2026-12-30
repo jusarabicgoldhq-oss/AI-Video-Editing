@@ -21,6 +21,13 @@ def reader(src,ss,n,vf):
         if len(b)==W*H*3: last=np.frombuffer(b,np.uint8).reshape(H,W,3)
         yield last
     p.stdout.close(); p.wait()
+def solid(a):
+    # small see-through holes fully inside the body (lips, clip-on mic) are always closed; real gaps beside the arms lie outside this middle zone
+    q=cv2.resize(a,(270,480),interpolation=cv2.INTER_AREA); n,lb,st,ce=cv2.connectedComponentsWithStats((q<.96).astype(np.uint8),connectivity=4); m=np.zeros_like(q)
+    for i in range(1,n):
+        if st[i,4]<1500 and 62<ce[i][0]<208 and 95<ce[i][1]<345 and st[i,0]>20 and st[i,0]+st[i,2]<250: m[lb==i]=1
+    if not m.any(): return a
+    return np.maximum(a,np.clip(cv2.resize(cv2.GaussianBlur(cv2.dilate(m,np.ones((5,5),np.uint8)),(0,0),.8),(W,H),interpolation=cv2.INTER_LINEAR)*1.3,0,1))
 def talent(src,n,f0=None):
     k=-1
     r=[np.zeros((1,1,1,1),np.float32)]*4; first=True
@@ -36,6 +43,7 @@ def talent(src,n,f0=None):
         if getattr(S,'RED_CHAIR',True):
             z=int(.45*H); c=f[z:]; rd=np.clip((c[...,0]-c[...,1:].max(-1)*2.5-8)/18,0,1); rd=cv2.morphologyEx(rd,cv2.MORPH_OPEN,np.ones((int(9*K),)*2,np.uint8))
             a[z:]*=1-cv2.GaussianBlur(cv2.dilate(rd,np.ones((5,5),np.uint8)),(0,0),1.2*K)
+        a=solid(a)
         if not FIN:   # quick despill: outline takes a little of the wall tone
             ed=(a*(1-a)*4)[...,None]; f=f*(1-.35*ed)+wall*.35*ed
         q=cv2.resize(a,(W//4,H//4)); sh=cv2.resize(cv2.GaussianBlur(q,(0,0),13*K),(W,H)); cs=cv2.resize(np.roll(cv2.GaussianBlur(q,(0,0),7*K),int(7*K),0),(W,H))

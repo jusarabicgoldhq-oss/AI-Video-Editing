@@ -57,7 +57,7 @@ for i,c in enumerate(E['cuts']):
     if e-cur>.05: J(f'tl.fromTo("#cam",{{scale:{f(cur):.4f}}},{{scale:{b},duration:{e-cur-.002:.3f},ease:"none",immediateRender:false}},{cur:.3f});')
 # captions
 groups=[];cur=[];HG=0
-for w in E['hwords']+[dict(x,sc=x['sc']+100) for x in W]:
+for w in ([] if H.get('nocap') else E['hwords'])+[dict(x,sc=x['sc']+100) for x in W]:
     if cur and (w['sc']!=cur[0]['sc'] or len(' '.join(x['w'] for x in cur)+' '+w['w'])>19 or len(cur)>=3 or re.search(r'[.?!,]$',cur[-1]['w']) or w['s']-cur[-1]['s']>1.0): groups.append(cur);cur=[]
     cur.append(w)
 groups.append(cur)

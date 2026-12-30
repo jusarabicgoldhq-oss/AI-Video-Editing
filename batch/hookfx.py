@@ -34,4 +34,10 @@ def look(o,f):
         if G['rd'].get('i')!=i: G['rd']=dict(i=i,g=G['reader'](f"{G['LIB']}/{lib}.mp4",ss+t-st,300,G['crop']))
         top=next(G['rd']['g']); y0=int((H-h1)*ty); y1=int(G['HK'].get('py',330)*K)
         n=np.empty_like(o); n[:h1]=top[y0:y0+h1]; n[h1:]=o[y1:y1+H-h1]; n[h1-int(5*K):h1+int(5*K)]=255; o=n
+    if s=='scan':      # lights out between "tapi" and "belah", one soft spotlight wandering over the body
+        t=f/30; a,b=hw('tapi'),hw('belah'); p=min(1,max(0,(t-a)/.35)) if t<b else 0
+        if p>0:
+            if 'yx' not in G: G['yx']=np.mgrid[0:H,0:W].astype(np.float32)
+            y,x=G['yx']; cx=W*(.5+.13*np.sin((t-a)*2.1)); cy=H*(.52+.1*np.cos((t-a)*1.7)); q=((x-cx)/(W*.36))**2+((y-cy)/(H*.2))**2; m=.2+.8*np.exp(-q*.9)
+            o=o*(1-p+p*m[...,None]*np.array([.86,.97,1.08]))
     return np.clip(o,0,255).astype(np.uint8)

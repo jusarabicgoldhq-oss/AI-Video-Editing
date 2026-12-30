@@ -7,12 +7,13 @@ db=np.load(D+'db.npy'); C=json.load(open(D+'ctc.json')); th=C['th']
 chars=[(a[0],b) for x in C['seg'] for a,b in zip(x['tok'],x['ts']) if re.match(r'[a-z]',a)]
 nrm=lambda w:re.sub('[^a-z]','',getattr(S,'SPOKEN',{}).get(w,w).lower())
 def split(s,e):
+    q=getattr(S,'SONG',(9e9,0)); sing=q[0]<=s<q[1]   # sung lines keep a longer breath between phrases
     out=[];cur=s;i=int(s*100)+8;end=int(e*100)-8
     while i<end:
         if db[min(i,len(db)-1)]<th:
             j=i
             while j<end and db[min(j,len(db)-1)]<th: j+=1
-            if j-i>30: out.append((cur,i/100+.09)); cur=j/100-.07
+            if j-i>(60 if sing else 30): out.append((cur,i/100+(.2 if sing else .09))); cur=j/100-(.2 if sing else .07)
             i=j
         else: i+=1
     return out+[(cur,e)]
