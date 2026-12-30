@@ -1,9 +1,9 @@
-// pv.js <slug> - captures the graphics layer of <slug>/index.html as transparent PNGs, only on frames where it changes
+// pv.js <slug> [final] - captures the graphics layer of <slug>/index.html as transparent PNGs, only on frames where it changes
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path');
-(async()=>{const slug=process.argv[2],D=path.join(__dirname,'work',slug,'ov');fs.rmSync(D,{recursive:true,force:true});fs.mkdirSync(D,{recursive:true});
-const b=await chromium.launch(),p=await b.newPage({viewport:{width:720,height:1280}});
+(async()=>{const slug=process.argv[2],F=process.argv[3]=='final',D=path.join(__dirname,'work',slug,F?'ovf':'ov');fs.rmSync(D,{recursive:true,force:true});fs.mkdirSync(D,{recursive:true});
+const b=await chromium.launch(),p=await b.newPage({viewport:F?{width:1080,height:1920}:{width:720,height:1280}});
 let h=fs.readFileSync(path.join(__dirname,slug,'index.html'),'utf8').replace(/<audio[^>]*><\/audio>/g,'').replace(/<video[^>]*><\/video>/,'');
-fs.writeFileSync(path.join(__dirname,slug,'_pv.html'),h);await p.goto('file://'+path.join(__dirname,slug,'_pv.html'));await p.evaluate(()=>document.fonts.ready);
+fs.writeFileSync(path.join(__dirname,slug,F?'_pvf.html':'_pv.html'),h);await p.goto('file://'+path.join(__dirname,slug,F?'_pvf.html':'_pv.html'));await p.evaluate(()=>document.fonts.ready);
 const plan=await p.evaluate(()=>{const tl=window.__timelines.main,F=30,N=Math.round(document.querySelector('#root').dataset.duration*F),ch=new Set([0]);
  document.head.insertAdjacentHTML('beforeend','<style>html,body{background:transparent!important}</style>');
  window.C=[...document.querySelectorAll('.clip')].map(e=>({e,s:+e.dataset.start,t:+e.dataset.start+ +e.dataset.duration}));
@@ -13,4 +13,4 @@ const plan=await p.evaluate(()=>{const tl=window.__timelines.main,F=30,N=Math.ro
  const cam=[],el=document.querySelector('#cam');for(let f=0;f<N;f++){tl.time(f/F+1e-4);cam.push(+gsap.getProperty(el,'scaleX'))}
  return{N,cam,ch:[...ch].filter(f=>f<N).sort((a,b)=>a-b)}});
 for(const f of plan.ch){await p.evaluate(f=>see(f),f);await p.screenshot({path:`${D}/${f}.png`,omitBackground:true})}
-fs.writeFileSync(D+'/plan.json',JSON.stringify(plan));await b.close();fs.unlinkSync(path.join(__dirname,slug,'_pv.html'));console.log(slug,plan.N,'frames',plan.ch.length,'captures')})();
+fs.writeFileSync(D+'/plan.json',JSON.stringify(plan));await b.close();fs.unlinkSync(path.join(__dirname,slug,F?'_pvf.html':'_pv.html'));console.log(slug,plan.N,'frames',plan.ch.length,'captures')})();

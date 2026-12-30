@@ -5,7 +5,7 @@ import json,subprocess as sp,sys,os,importlib,numpy as np,cv2,onnxruntime as ort
 from common import *
 slug,part,parts=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]); FIN='final' in sys.argv; cv2.setNumThreads(1)
 S=importlib.import_module('specs.'+slug); D=f'{WORK}/{slug}/'; E=json.load(open(D+'edl.json')); t=Time(E)
-W,H=(1080,1920) if FIN else (540,960); K=W/1080; MW,MH=(W,H) if FIN else (360,640); DS=.4 if FIN else .75
+W,H=(1080,1920) if FIN else (540,960); K=W/1080; MW,MH=(720,1280) if FIN else (360,640); DS=.4 if FIN else .75
 o=ort.SessionOptions(); o.intra_op_num_threads=1; o.inter_op_num_threads=1
 net=ort.InferenceSession(os.environ['RVM50' if FIN else 'RVM'],o,providers=['CPUExecutionProvider'])
 VF=f"zscale=pin=bt2020:p=bt709:tin=bt709:t=bt709:min=2020_ncl:m=bt709:rin=tv:r=tv,scale={W}:{H},fps=30"
@@ -25,10 +25,10 @@ def talent(src,n,f0=None):
     k=-1
     r=[np.zeros((1,1,1,1),np.float32)]*4; first=True
     for im in reader(D+'in.mov',src,n,VF):
-        x=(cv2.resize(im,(MW,MH),interpolation=cv2.INTER_AREA) if not FIN else im).astype(np.float32).transpose(2,0,1)[None]/255
+        lo=cv2.resize(im,(MW,MH),interpolation=cv2.INTER_AREA).astype(np.float32); x=lo.transpose(2,0,1)[None]/255
         for _ in range(3 if first else 1): fg,a,*r=net.run([],{'src':x,**{f'r{i+1}i':r[i] for i in range(4)},'downsample_ratio':np.array([DS],np.float32)})
         first=False; a=a[0,0]; k+=1; wl=wall if f0 is None else behind(f0+k)
-        if FIN: f=fg[0].transpose(1,2,0)*255
+        if FIN: a=np.clip(cv2.resize(a,(W,H),interpolation=cv2.INTER_CUBIC),0,1); f=np.clip(im+cv2.resize(fg[0].transpose(1,2,0)*255-lo,(W,H)),0,255)   # model's clean edge colour on full-resolution detail
         else: a=cv2.resize(a,(W,H),interpolation=cv2.INTER_LINEAR); f=im.astype(np.float32)
         a=np.clip((a-.1)/.82,0,1)
         # leftover red chair between arm and body, below the face only
@@ -80,7 +80,7 @@ for x in out:
     p=min(parts-1,int(acc/tot*parts)); 
     if x[0] in ('tal','htal'): acc+=x[2]
     if p==part: mine.append(x)
-enc=sp.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r','30','-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-preset','veryfast','-crf','17' if FIN else '20','-g','15','-threads','1','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',f'{D}p{part}.mp4'],stdin=sp.PIPE)
+enc=sp.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r','30','-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-preset','veryfast','-crf','14' if FIN else '20','-g','15','-threads','1','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',f'{D}p{part}.mp4'],stdin=sp.PIPE)
 n=0
 for x in mine:
     g=hook(x[2]) if x[0]=='hook' else talent(x[3],x[2]) if x[0]=='tal' else talent(x[3],x[2],x[1]) if x[0]=='htal' else reader(need(f'{LIB}/{x[4]}.mp4'),x[3],x[2],crop) if x[0]=='foot' else (wall.astype(np.uint8) for _ in range(x[2]))
