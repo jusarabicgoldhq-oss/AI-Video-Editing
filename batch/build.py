@@ -17,11 +17,11 @@ def scene(id,s,en,inner):
 H=S.HOOK; h=E['hook']/FPS; ls=H.get('lines')  # (class, html, seconds into the voice-over)
 import hooks; hooks.draw(globals())
 hold=[]   # full-screen moments (no camera push underneath)
-SRC={}
+WHITE={'as_vitamin','jg_molekul','pm_stevia','jg_susu','sl_otot'}   # white-background inserts: the caption shade would look like a grey smear
 for i,x in enumerate(S.ITEMS):
     id=f'i{i}'; k=x[0]
     if k=='foot':
-        a,b=t(x[2]),t(x[3]); hold.append((a,b)); snd('whoosh',a-.12,.22); clip(id,a,b,'full','<div class="shade"></div>',10)
+        a,b=t(x[2]),t(x[3]); hold.append((a,b)); snd('whoosh',a-.12,.22); clip(id,a,b,'full','' if x[1] in WHITE else '<div class="shade"></div>',10)
     elif k=='pill':      # ('pill',text,a,b[,num])
         a,b=t(x[2]),t(x[3]); n=f'<i>{x[4]}</i>' if len(x)>4 else ''
         clip(id,a,b,'pillrow',f'<span class="pill" id="{id}-p">{n}{x[1]}</span>',30); pop(f'#{id}-p',a,'y:-30,opacity:0','y:0,opacity:1'); out(f'#{id}-p',b); snd('click',a,.45)
