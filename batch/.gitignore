@@ -4,3 +4,4 @@ renders/
 */renders/
 */index.html
 __pycache__/
+*/_pv*.html
