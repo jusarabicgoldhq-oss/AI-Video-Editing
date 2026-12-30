@@ -17,7 +17,7 @@ def scene(id,s,en,inner):
 H=S.HOOK; h=E['hook']/FPS; ls=H.get('lines')  # (class, html, seconds into the voice-over)
 import hooks; hooks.draw(globals())
 hold=[]   # full-screen moments (no camera push underneath)
-WHITE={'as_vitamin','jg_molekul','pm_stevia','jg_susu','sl_otot'}   # white-background inserts: the caption shade would look like a grey smear
+WHITE={'as_vitamin','jg_molekul','pm_stevia','jg_susu','sl_otot','pl_cerna'}   # white-background inserts: the caption shade would look like a grey smear
 for i,x in enumerate(S.ITEMS):
     id=f'i{i}'; k=x[0]
     if k=='foot':
