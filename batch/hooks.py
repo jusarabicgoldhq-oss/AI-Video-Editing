@@ -67,6 +67,17 @@ def draw(g):
             b=a+.4
             while b<h-.7: J(f'tl.to("#nt{i}-t",{{y:{-26 if int((b-a)/.6)%2==0 else 0},duration:.6,ease:"sine.inOut"}},{b:.3f});'); b+=.6
         snd('ting',ws[5]['s'],.4); snd('swell',h-.85,.2); flash(h,d=.24)
+    elif s=='hilang':              # six food tiles: one vanishes, one runs away, all come back, then turn into question marks
+        im=['nasi','protein','lemak','air','vitamin','mineral']; a=w('kita'); b=w('hilang'); c=w('lari'); d=w('enam'); e=w('apa'); V,Z=2,5
+        big('hl0','<span class="seam">Nak sihat?</span>',0,a,80,frm='rotation:-7,scale:1.5,opacity:0',to='rotation:-2,scale:1,opacity:1'); snd('camera',.02,.45)
+        big('hl1','<span class="seam bad">✕ Tak boleh hilang</span>',b,c-.02,2,frm='scale:1.5,opacity:0'); big('hl2','<span class="seam bad">✕ Tak boleh lari</span>',c,d-.02,2,frm='x:-220,opacity:0',to='x:0,opacity:1')
+        big('hl3','<span class="seam ok">6 nutrien utama</span>',d,e-.02,2,frm='scale:1.5,opacity:0'); big('hl4','<span class="seam">Apa dia?</span>',e,h,2,frm='rotation:6,scale:1.6,opacity:0',to='rotation:0,scale:1,opacity:1')
+        clip('hlr',a,h,'hb',''.join(f'<div class="hole" style="left:{40+i*170}px"></div>' for i in (V,Z))+''.join(f'<div class="til" id="hl-{i}" style="left:{40+i*170}px"><img src="assets/img/{x}.jpg"></div><div class="til q" id="hq-{i}" style="left:{40+i*170}px">?</div>' for i,x in enumerate(im)),34,'top:205px')
+        for i in range(6): J(f'tl.fromTo("#hl-{i}",{{y:-420}},{{y:0,duration:.3,ease:"back.out(1.4)"}},{a+i*.07:.3f});'); snd('pop',a+i*.07+.1,.4); J(f'tl.set("#hq-{i}",{{scaleX:0}},0);'); J(f'tl.to("#hl-{i}",{{scaleX:0,duration:.1}},{e+i*.05:.3f});'); J(f'tl.to("#hq-{i}",{{scaleX:1,duration:.14}},{e+i*.05+.1:.3f});'); snd('click',e+i*.05+.08,.4)
+        J(f'tl.to("#hl-{V}",{{scale:0,rotation:-90,duration:.26,ease:"back.in(1.6)"}},{b:.3f});'); snd('scratch',b,.4)
+        J(f'tl.to("#hl-{Z}",{{x:420,rotation:60,duration:.4,ease:"power2.in"}},{c:.3f});'); snd('whoosh',c,.4)
+        J(f'tl.to("#hl-{V}",{{scale:1,rotation:0,duration:.28,ease:"back.out(1.8)"}},{d:.3f});'); J(f'tl.to("#hl-{Z}",{{x:0,rotation:0,duration:.28,ease:"back.out(1.4)"}},{d+.05:.3f});'); snd('correct',d+.05,.4)
+        snd('swell',e-.6,.25); snd('ting',e+.35,.35); flash(h,d=.24)
     elif s=='molekul':             # three sugar rings drop in and link up as he names them
         big('mk0','<span class="seam">Kenapa kena tahu?</span>',w('kenapa'),w('glukosa')-.05,130,frm='rotation:-6,scale:1.5,opacity:0',to='rotation:-2,scale:1,opacity:1'); snd('scratch',.02,.3)
         R=[('glukosa','Glukosa','#d3202a','130,8 238,70 238,190 130,252 22,190 22,70',175),('fruktosa','Fruktosa','#e08a00','130,8 244,92 200,232 60,232 16,92',540),('galaktosa','Galaktosa','#14805e','130,8 238,70 238,190 130,252 22,190 22,70',905)]

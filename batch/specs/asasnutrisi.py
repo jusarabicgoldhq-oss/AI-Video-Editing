@@ -2,8 +2,7 @@ TITLE="Pengenalan 6 Asas Nutrisi"
 DESK=[(0,1535),(540,1550),(1080,1564)]
 RED_CHAIR=False
 SONG=(91,150)      # he sings here: keep longer breaths
-HOOK=dict(style='karaoke',nocap=True,E=[(91.74,95.36,"Tubuh badan kita"),(96.04,101.2,"perlukan enam nutrien utama")],
- lines=[('Tubuh badan kita',0,3),('perlukan enam',3,5),('nutrien utama',5,7)])
+HOOK=dict(style='hilang',E=[(31.08,31.95,"Untuk sihat,"),(32.08,37.0,"kita tak boleh hilang, tak boleh lari daripada enam nutrien utama makanan kita."),(37.26,38.62,"Apa nutrien utama tu?")])
 E=[
 (0.72,6.32,"Assalamualaikum warahmatullahi wabarakatuh. Salam sejahtera, Uncle Doni,"),
 (6.7,11.55,"Dietitian Otai Malaysia, dalam Komuniti Sihat DICCI. Kita jumpa lagi."),
