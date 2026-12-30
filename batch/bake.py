@@ -33,11 +33,12 @@ def talent(src,n,f0=None):
     r=[np.zeros((1,1,1,1),np.float32)]*4; first=True
     for im in reader(D+'in.mov',src,n,VF):
         lo=cv2.resize(im,(MW,MH),interpolation=cv2.INTER_AREA).astype(np.float32); x=lo.transpose(2,0,1)[None]/255
-        for _ in range(3 if first else 1): fg,a,*r=net.run([],{'src':x,**{f'r{i+1}i':r[i] for i in range(4)},'downsample_ratio':np.array([DS],np.float32)})
+        for _ in range(8 if first else 1): fg,a,*r=net.run([],{'src':x,**{f'r{i+1}i':r[i] for i in range(4)},'downsample_ratio':np.array([DS],np.float32)})
         first=False; a=a[0,0]; k+=1; wl=wall if f0 is None else behind(f0+k)
         if FIN: a=np.clip(cv2.resize(a,(W,H),interpolation=cv2.INTER_CUBIC),0,1); f=np.clip(im+cv2.resize(fg[0].transpose(1,2,0)*255-lo,(W,H)),0,255)   # model's clean edge colour on full-resolution detail
         else: a=cv2.resize(a,(W,H),interpolation=cv2.INTER_LINEAR); f=im.astype(np.float32)
         a=np.clip((a-.1)/.82,0,1)
+        if not getattr(S,'KEEP_TABLE',False): a=a*(1-tm)+np.clip((a-.5)/.35,0,1)*tm   # over the table only hands and sleeves count: faint patches (hand shadows, fresh cuts) would look like smoke
         # leftover red chair between arm and body. Only in videos whose room has one (S.RED_CHAIR), and only its deep red
         # (red > 2.5x the other channels): lips and shaded fingers reach about 2.3x and must stay solid.
         if getattr(S,'RED_CHAIR',True):
