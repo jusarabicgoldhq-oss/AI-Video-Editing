@@ -43,6 +43,9 @@ def talent(src,n,f0=None):
         if getattr(S,'RED_CHAIR',True):
             z=int(.45*H); c=f[z:]; rd=np.clip((c[...,0]-c[...,1:].max(-1)*2.5-8)/18,0,1); rd=cv2.morphologyEx(rd,cv2.MORPH_OPEN,np.ones((int(9*K),)*2,np.uint8))
             a[z:]*=1-cv2.GaussianBlur(cv2.dilate(rd,np.ones((5,5),np.uint8)),(0,0),1.2*K)
+        # blue chair and carpet showing past the sleeves at the far left and right (never the middle: the mic has a blue ring)
+        z=int(.5*H); c=f[z:]; bl=np.clip((c[...,2]-c[...,0]*1.35-14)/14,0,1); bl[:,int(.2*W):int(.74*W)]=0
+        if bl.any(): a[z:]*=1-cv2.GaussianBlur(cv2.dilate(cv2.morphologyEx(bl,cv2.MORPH_OPEN,np.ones((3,3),np.uint8)),np.ones((int(9*K)|1,)*2,np.uint8)),(0,0),1.5*K)
         a=solid(a)
         if not FIN:   # quick despill: outline takes a little of the wall tone
             ed=(a*(1-a)*4)[...,None]; f=f*(1-.35*ed)+wall*.35*ed
