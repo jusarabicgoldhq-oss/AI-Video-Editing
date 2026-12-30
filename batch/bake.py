@@ -31,8 +31,11 @@ def talent(src,n,f0=None):
         if FIN: a=np.clip(cv2.resize(a,(W,H),interpolation=cv2.INTER_CUBIC),0,1); f=np.clip(im+cv2.resize(fg[0].transpose(1,2,0)*255-lo,(W,H)),0,255)   # model's clean edge colour on full-resolution detail
         else: a=cv2.resize(a,(W,H),interpolation=cv2.INTER_LINEAR); f=im.astype(np.float32)
         a=np.clip((a-.1)/.82,0,1)
-        # leftover red chair between arm and body, below the face only
-        z=int(.45*H); c=f[z:]; rd=np.clip((c[...,0]-c[...,1:].max(-1)*1.9-12)/22,0,1); a[z:]*=1-cv2.GaussianBlur(cv2.dilate(rd,np.ones((3,3),np.uint8)),(0,0),1.2*K)
+        # leftover red chair between arm and body. Only in videos whose room has one (S.RED_CHAIR), and only its deep red
+        # (red > 2.5x the other channels): lips and shaded fingers reach about 2.3x and must stay solid.
+        if getattr(S,'RED_CHAIR',True):
+            z=int(.45*H); c=f[z:]; rd=np.clip((c[...,0]-c[...,1:].max(-1)*2.5-8)/18,0,1); rd=cv2.morphologyEx(rd,cv2.MORPH_OPEN,np.ones((int(9*K),)*2,np.uint8))
+            a[z:]*=1-cv2.GaussianBlur(cv2.dilate(rd,np.ones((5,5),np.uint8)),(0,0),1.2*K)
         if not FIN:   # quick despill: outline takes a little of the wall tone
             ed=(a*(1-a)*4)[...,None]; f=f*(1-.35*ed)+wall*.35*ed
         q=cv2.resize(a,(W//4,H//4)); sh=cv2.resize(cv2.GaussianBlur(q,(0,0),13*K),(W,H)); cs=cv2.resize(np.roll(cv2.GaussianBlur(q,(0,0),7*K),int(7*K),0),(W,H))

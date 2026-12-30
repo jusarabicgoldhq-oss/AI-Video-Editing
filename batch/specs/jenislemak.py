@@ -1,6 +1,7 @@
 TITLE="Q&A Jenis Lemak (Kolesterol)"
 DESK=[(0,1716),(180,1665),(360,1629),(540,1611),(720,1602),(900,1608),(1080,1620)]
 KEEP_TABLE=True
+RED_CHAIR=False
 HOOK=dict(style='behind',y=215,size=330,chip=1420,E=[(51.1,57.0,"Jangan kata kolesterol ni tak bagus, kolesterol bagus! Yang tak bagusnya ialah bila kolesterol tu tinggi je.")],
  words=[('KOLESTEROL',(11,51,66),None),('KOLESTEROL',(20,128,94),('kolesterol',1)),('KOLESTEROL',(211,32,42),('tinggi',))])
 SPOKEN={'5.2':'limaperpuluhandua','3.':'tiga','9,':'sembilan','10':'sepuluh'}

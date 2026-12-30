@@ -1,6 +1,7 @@
 TITLE="Q&A Kaitan Kolesterol, Lemak Dengan Jantung"
 DESK=[(0,1611),(360,1545),(540,1521),(810,1518),(1080,1539)]
 KEEP_TABLE=True
+RED_CHAIR=False
 HOOK=dict(style='monitor',E=[(210.22,216.8,"Bila jantung tak larat nak kerja, dia pun berhenti, kita pun berhenti jadi orang. Matilah kita.")])
 SPOKEN={'10%':'sepuluhpersen','100%.':'seratuspersen'}
 E=[
